@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.21)
+project(ViceFit LANGUAGES CXX)
+
+add_library(ViceFit INTERFACE)
+add_library(ViceFit::ViceFit ALIAS ViceFit)
+target_include_directories(ViceFit INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(ViceFit INTERFACE cxx_std_20)
+
+if(PROJECT_IS_TOP_LEVEL)
+    include(CTest)
+    if(BUILD_TESTING)
+        add_executable(vice_fit_test tests/bounded_search_test.cpp)
+        target_link_libraries(vice_fit_test PRIVATE ViceFit::ViceFit)
+        add_test(NAME vice_fit_search COMMAND vice_fit_test)
+    endif()
+endif()
