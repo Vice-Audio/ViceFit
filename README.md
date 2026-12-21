@@ -50,7 +50,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Licensed under [AGPL-3.0-only](LICENSE.md).
+This revision is licensed under [MITNC-1.0](LICENSE.md). The earlier `v0.1.0-rc.1` release remains under AGPL-3.0-only.
 
 
 [Source notice / 변경 고지](NOTICE.md)
